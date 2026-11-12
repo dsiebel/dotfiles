@@ -18,7 +18,7 @@ ZSH_CUSTOM="${HOME}/.zsh-custom"
 # -------------------------------------------------------------------------- env
 
 # Setup homebrew env vars
-# Note: PATH will be overwritten later
+# Note: PATH will be overwritten later (.zprofile + .path)
 if [[ "$(/usr/bin/arch)" == "i386" ]]; then
 	eval "$(/usr/local/bin/brew shellenv)"
 else

@@ -9,11 +9,17 @@ plugins=(brew copyfile copypath direnv docker git kubectl helm macos web-search)
 source $ZSH/oh-my-zsh.sh
 
 # Load the shell dotfiles, and then some:
-# # * ~/.aliases      Shell aliases
-# # * ~/.functions    Helper functions
-# # * ~/.dockerfunc   Docker specific helper functions
-# # * ~/.extra        Other setting that MUST NOT be committed
-# # * ~/.path         Extend `$PATH`. Always loaded last.
+# * ~/.aliases      Shell aliases
+# * ~/.functions    Helper functions
+# * ~/.dockerfunc   Docker specific helper functions
+# * ~/.exports      Export environment variables
+# * ~/.extra        Other setting that MUST NOT be committed
+# * ~/.path         Extend `$PATH`. Always loaded last.
+#
+# ~/.exports and ~/.path are also sourced from ~/.zprofile (login shells);
+# this loop covers non-login interactive shells. Sourcing them twice is safe:
+# .exports only assigns exported variables, and .path de-duplicates via
+# `typeset -U`, so PATH entries are replaced rather than stacked.
 for file in ~/.{aliases,functions,dockerfunc,exports,extra,path}; do
     [ -r "$file" ] && [ -f "$file" ] && source "$file";
 done;
@@ -28,7 +34,7 @@ unset file;
 
 # mise
 if command -v mise > /dev/null; then
-    eval "$(mise activate)"
+    eval "$(mise activate zsh)"
 fi
 
 # https://starship.rs
