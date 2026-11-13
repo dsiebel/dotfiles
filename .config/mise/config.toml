@@ -4,6 +4,7 @@ activate_aggressive = true
 experimental = true # needed for hooks
 idiomatic_version_file_enable_tools = ["go", "java", "node", "python", "terraform", "helm", "opentofu", "terragrunt"]
 # lockfile = true
+not_found_auto_install = false
 # paranoid = false
 # pin = false
 trusted_config_paths = [
